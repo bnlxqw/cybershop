@@ -127,7 +127,7 @@
           <div class="request-info">
             <p class="eyebrow">ДАВАЙТЕ РАЗБЕРЕМСЯ</p>
             <h2 class="request-title">Что случилось с вашей техникой?</h2>
-            <p class="request-text-1">Расскажите о проблеме и оставьте контакт. Мы свяжемся с вами, чтобы обсудить следующий шаг.</p>
+            <p class="request-text-1">Опишите проблему и заполните поля для проверки, или свяжитесь с сервисом напрямую.</p>
             <p class="request-text-2">Удобнее позвонить?</p>
             <p class="request-phone">+372 ...</p>
           </div>
@@ -137,52 +137,38 @@
               <div class="form-row">
 
                 <div class="form-group">
-                  <label>Имя *</label>
+                  <label for="name">Имя *</label>
                   <input aria-describedby="error-name" id="name" name="name" type="text" placeholder="Имя и Фамилия" required>
                   <span class="error" id="error-name"></span>
                 </div>
 
                 <div class="form-group">
-                  <label>Контакт *</label>
+                  <label for="contact">Контакт *</label>
                   <input aria-describedby="error-contact" id="contact" name="contact" type="text" placeholder="Телефон или email" required>
                   <span class="error" id="error-contact"></span>
                 </div>
               </div>
 
               <div class="form-group">
-                <label id="device-label">Тип устройства *</label>
-                <div class="custom-select" id="device-select">
-                  <input type="hidden" id="device" name="device" value="">
-                  <button
-                    type="button"
-                    class="custom-select-trigger"
-                    aria-haspopup="listbox"
-                    aria-expanded="false"
-                    aria-labelledby="device-label"
-                    aria-describedby="error-device"
-                  >
-                    <span class="custom-select-value is-placeholder">Выберите тип устройства</span>
-                    <span class="custom-select-arrow" aria-hidden="true"></span>
-                  </button>
-                  <ul class="custom-select-list" role="listbox" hidden>
-                    <li class="custom-select-option" role="option" data-value="laptop" aria-selected="false">Ноутбук</li>
-                    <li class="custom-select-option" role="option" data-value="pc" aria-selected="false">ПК</li>
-                    <li class="custom-select-option" role="option" data-value="other" aria-selected="false">Другое</li>
-                  </ul>
-                </div>
+                <label for="device">Тип устройства *</label>
+                <select aria-describedby="error-device" id="device" name="device" required>
+                  <option value="">Выберите тип устройства</option>
+                  <option value="laptop">Ноутбук</option>
+                  <option value="pc">ПК</option>
+                  <option value="other">Другое</option>
+                </select>
                 <span class="error" id="error-device"></span>
               </div>
 
               <div class="form-group">
-                <label>Описание проблемы *</label>
+                <label for="problem">Описание проблемы *</label>
                 <textarea aria-describedby="error-problem" id="problem" name="problem" placeholder="Что не работает? Когда появилась проблема?" required></textarea>
                 <span class="error" id="error-problem"></span>
               </div>
 
               <p class="form-note">* Обязательные поля</p>
-              <div class="success-message" hidden>Заявка отправлена. Мы свяжемся с вами по указанному контакту.</div>
-              <button id="submit-btn" type="submit" class="form-btn">Отправить заявку</button>
-              <p class="form-note">Отправляя заявку, вы соглашаетесь на обработку данных для связи по вашему обращению.</p>
+              <div class="success-message" hidden>Данные не отправлены. Чтобы связаться с сервисом, напишите на info@cs.ee.</div>
+              <button id="submit-btn" type="submit" class="form-btn">Проверить поля</button>
             </form>
           </div>
         </div>

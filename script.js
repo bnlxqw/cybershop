@@ -16,53 +16,28 @@ faqQuestions.forEach((button) => {
 const form = document.getElementById('request-form');
 const nameInput = document.getElementById('name');
 const contactInput = document.getElementById('contact');
-const deviceInput = document.getElementById('device');
+const deviceSelect = document.getElementById('device');
 const problemTextarea = document.getElementById('problem');
 const successMessage = document.querySelector('.success-message');
-
-const customSelect = document.getElementById('device-select');
-const selectTrigger = customSelect.querySelector('.custom-select-trigger');
-const selectValueEl = customSelect.querySelector('.custom-select-value');
-const selectList = customSelect.querySelector('.custom-select-list');
-const selectOptions = customSelect.querySelectorAll('.custom-select-option');
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function updateSelectColor() {
-  const isOpen = customSelect.classList.contains('is-open');
-  const isFocused = document.activeElement === selectTrigger;
-  const hasValue = deviceInput.value !== '';
-  selectValueEl.style.color = isOpen || isFocused || hasValue ? '#0F172A' : '#64748B';
+  const isFocused = document.activeElement === deviceSelect;
+  const hasValue = deviceSelect.value !== '';
+  deviceSelect.style.color = isFocused || hasValue ? '#0F172A' : '#64748B';
 }
 
-function toggleSelect(forceOpen) {
-  const shouldOpen = typeof forceOpen === 'boolean'
-    ? forceOpen
-    : !customSelect.classList.contains('is-open');
-
-  customSelect.classList.toggle('is-open', shouldOpen);
-  selectTrigger.setAttribute('aria-expanded', String(shouldOpen));
-  selectList.hidden = !shouldOpen;
-  updateSelectColor();
-}
-
-function resetCustomSelect() {
-  deviceInput.value = '';
-  selectValueEl.textContent = 'Выберите тип устройства';
-  selectOptions.forEach((opt) => opt.setAttribute('aria-selected', 'false'));
-  toggleSelect(false);
-}
-
-function clearFieldError(field, errorId, visualTarget = field) {
+function clearFieldError(field, errorId) {
   const errorEl = document.getElementById(errorId);
   errorEl.textContent = '';
-  visualTarget.style.borderColor = '#CBD5E1';
+  field.style.borderColor = '#CBD5E1';
 }
 
-function setFieldError(field, errorId, message, visualTarget = field) {
+function setFieldError(field, errorId, message) {
   const errorEl = document.getElementById(errorId);
   errorEl.textContent = message;
-  visualTarget.style.borderColor = message ? '#D92D20' : '#CBD5E1';
+  field.style.borderColor = message ? '#D92D20' : '#CBD5E1';
 }
 
 function isValidPhone(rawValue) {
@@ -78,14 +53,14 @@ function isValidPhone(rawValue) {
   return allowedCharsPattern.test(trimmed) && (hasPlus || digits.length >= 7);
 }
 
-function validateRequiredField(field, errorId, message, visualTarget = field) {
+function validateRequiredField(field, errorId, message) {
   const value = field.value.trim();
   if (value === '') {
-    setFieldError(field, errorId, message, visualTarget);
+    setFieldError(field, errorId, message);
     return false;
   }
 
-  clearFieldError(field, errorId, visualTarget);
+  clearFieldError(field, errorId);
   return true;
 }
 
@@ -110,38 +85,11 @@ function validateContact() {
 }
 
 updateSelectColor();
-
-selectTrigger.addEventListener('click', () => {
-  toggleSelect();
-});
-
-selectTrigger.addEventListener('focus', updateSelectColor);
-selectTrigger.addEventListener('blur', updateSelectColor);
-
-selectOptions.forEach((option) => {
-  option.addEventListener('click', () => {
-    deviceInput.value = option.dataset.value;
-    selectValueEl.textContent = option.textContent;
-
-    selectOptions.forEach((opt) => {
-      opt.setAttribute('aria-selected', String(opt === option));
-    });
-
-    clearFieldError(deviceInput, 'error-device', selectTrigger);
-    toggleSelect(false);
-  });
-});
-
-document.addEventListener('click', (event) => {
-  if (!customSelect.contains(event.target)) {
-    toggleSelect(false);
-  }
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    toggleSelect(false);
-  }
+deviceSelect.addEventListener('focus', updateSelectColor);
+deviceSelect.addEventListener('blur', updateSelectColor);
+deviceSelect.addEventListener('change', () => {
+  updateSelectColor();
+  clearFieldError(deviceSelect, 'error-device');
 });
 
 nameInput.addEventListener('input', () => {
@@ -161,7 +109,7 @@ form.addEventListener('submit', (event) => {
 
   const isNameValid = validateRequiredField(nameInput, 'error-name', 'Укажите имя');
   const isContactValid = validateContact();
-  const isDeviceValid = validateRequiredField(deviceInput, 'error-device', 'Выберите тип устройства', selectTrigger);
+  const isDeviceValid = validateRequiredField(deviceSelect, 'error-device', 'Выберите тип устройства');
   const isProblemValid = validateRequiredField(problemTextarea, 'error-problem', 'Опишите проблему');
 
   const isFormValid = isNameValid && isContactValid && isDeviceValid && isProblemValid;
@@ -173,5 +121,5 @@ form.addEventListener('submit', (event) => {
 
   successMessage.hidden = false;
   form.reset();
-  resetCustomSelect();
+  updateSelectColor();
 });
