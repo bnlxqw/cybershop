@@ -33,6 +33,38 @@ header {
   border-bottom: 1px solid #E2E8F0;
 }
 
+header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background-color: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.lang-btn {
+  background-color: transparent;
+  color: #475569;
+  border: 0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.lang-btn.is-active {
+  background-color: #2957BA;
+  color: #FFFFFF;
+}
+
 .container {
   margin: 0 auto;
   text-align: left;
@@ -424,6 +456,15 @@ textarea::placeholder {
   font-weight: 500;
 }
 
+.contact-email a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.contact-email a:hover {
+  color: #E4ECFF;
+}
+
 .work-schedule {
   background-color: #FFFFFF;
   border: 1px solid #E2E8F0;
@@ -491,6 +532,12 @@ footer {
   padding: 12px;
   border-radius: 8px;
   margin-bottom: 20px;
+}
+
+.success-message a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 @media (min-width: 768px) {
