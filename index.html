@@ -138,20 +138,20 @@
             <p class="request-phone">+372 ...</p>
           </div>
 
-          <div class="form-card">
+<div class="form-card">
             <form novalidate id="request-form">
               <div class="form-row">
 
                 <div class="form-group">
                   <label for="name" data-i18n="labelName">Имя *</label>
                   <input aria-describedby="error-name" id="name" name="name" type="text" placeholder="Имя и Фамилия" data-i18n-placeholder="placeholderName" required>
-                  <span class="error" id="error-name"></span>
+                  <span class="error" id="error-name" role="alert"></span>
                 </div>
 
                 <div class="form-group">
                   <label for="contact" data-i18n="labelContact">Контакт *</label>
                   <input aria-describedby="error-contact" id="contact" name="contact" type="text" placeholder="Телефон или email" data-i18n-placeholder="placeholderContact" required>
-                  <span class="error" id="error-contact"></span>
+                  <span class="error" id="error-contact" role="alert"></span>
                 </div>
               </div>
 
@@ -163,17 +163,17 @@
                   <option value="pc" data-i18n="devicePc">ПК</option>
                   <option value="other" data-i18n="deviceOther">Другое</option>
                 </select>
-                <span class="error" id="error-device"></span>
+                <span class="error" id="error-device" role="alert"></span>
               </div>
 
               <div class="form-group">
                 <label for="problem" data-i18n="labelProblem">Описание проблемы *</label>
                 <textarea aria-describedby="error-problem" id="problem" name="problem" placeholder="Что не работает? Когда появилась проблема?" data-i18n-placeholder="placeholderProblem" required></textarea>
-                <span class="error" id="error-problem"></span>
+                <span class="error" id="error-problem" role="alert"></span>
               </div>
 
               <p class="form-note" data-i18n="requiredNote">* Обязательные поля</p>
-              <div class="success-message" hidden data-i18n-html="checkNotice">Данные не отправлены. Чтобы связаться с сервисом, напишите на <a href="mailto:info@cs.ee">info@cs.ee.</a></div>
+              <div class="success-message" role="status" aria-live="polite" hidden data-i18n-html="checkNotice">Данные не отправлены. Чтобы связаться с сервисом, напишите на <a href="mailto:info@cs.ee">info@cs.ee</a>.</div>
               <button id="submit-btn" type="submit" class="form-btn" data-i18n="submitBtn">Проверить поля</button>
             </form>
           </div>

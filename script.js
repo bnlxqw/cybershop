@@ -174,6 +174,11 @@ function applyLanguage(lang) {
     el.setAttribute('placeholder', t(key));
   });
 
+  document.querySelectorAll('.error[data-error-key]').forEach((errorEl) => {
+    const key = errorEl.dataset.errorKey;
+    errorEl.textContent = t(key);
+  });
+
   updateSelectColor();
 }
 
@@ -216,13 +221,17 @@ function updateSelectColor() {
 function clearFieldError(field, errorId) {
   const errorEl = document.getElementById(errorId);
   errorEl.textContent = '';
-  field.style.borderColor = '#CBD5E1';
+  delete errorEl.dataset.errorKey;
+  field.classList.remove('is-invalid');
+  field.removeAttribute('aria-invalid');
 }
 
-function setFieldError(field, errorId, message) {
+function setFieldError(field, errorId, messageKey) {
   const errorEl = document.getElementById(errorId);
-  errorEl.textContent = message;
-  field.style.borderColor = message ? '#D92D20' : '#CBD5E1';
+  errorEl.dataset.errorKey = messageKey;
+  errorEl.textContent = t(messageKey);
+  field.classList.add('is-invalid');
+  field.setAttribute('aria-invalid', 'true');
 }
 
 function isValidPhone(rawValue) {
@@ -241,7 +250,7 @@ function isValidPhone(rawValue) {
 function validateRequiredField(field, errorId, messageKey) {
   const value = field.value.trim();
   if (value === '') {
-    setFieldError(field, errorId, t(messageKey));
+    setFieldError(field, errorId, messageKey);
     return false;
   }
 
@@ -253,7 +262,7 @@ function validateContact() {
   const value = contactInput.value.trim();
 
   if (value === '') {
-    setFieldError(contactInput, 'error-contact', t('errContactRequired'));
+    setFieldError(contactInput, 'error-contact', 'errContactRequired');
     return false;
   }
 
@@ -261,7 +270,7 @@ function validateContact() {
   const isPhone = isValidPhone(value);
 
   if (!isEmail && !isPhone) {
-    setFieldError(contactInput, 'error-contact', t('errContactInvalid'));
+    setFieldError(contactInput, 'error-contact', 'errContactInvalid');
     return false;
   }
 
@@ -304,10 +313,16 @@ form.addEventListener('submit', (event) => {
   const isDeviceValid = validateRequiredField(deviceSelect, 'error-device', 'errDeviceRequired');
   const isProblemValid = validateRequiredField(problemTextarea, 'error-problem', 'errProblemRequired');
 
-  const isFormValid = isNameValid && isContactValid && isDeviceValid && isProblemValid;
+  const firstInvalid = [
+    !isNameValid && nameInput,
+    !isContactValid && contactInput,
+    !isDeviceValid && deviceSelect,
+    !isProblemValid && problemTextarea,
+  ].find(Boolean);
 
-  if (!isFormValid) {
+  if (firstInvalid) {
     successMessage.hidden = true;
+    firstInvalid.focus();
     return;
   }
 
